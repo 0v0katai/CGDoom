@@ -2,6 +2,15 @@ cmake_minimum_required(VERSION 3.15)
 project(cgdoom LANGUAGES C ASM)
 
 include(GenerateG3A)
+include(FetchContent)
+
+set(ENABLE_SYSCALL_YAML
+  "${CMAKE_CURRENT_SOURCE_DIR}/src-cg/enable_syscall.yaml"
+  CACHE FILEPATH "" FORCE)
+FetchContent_Declare(libsyscall
+  GIT_REPOSITORY https://github.com/0v0katai/libsyscall
+  GIT_TAG main)
+FetchContent_MakeAvailable(libsyscall)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
   "${CMAKE_CURRENT_SOURCE_DIR}/cgdoom/*.c"
@@ -30,11 +39,10 @@ function(build_platform BUILD_NAME PLATFORM)
     -Wno-implicit-function-declaration)
 
   target_link_options(${BUILD_NAME} PRIVATE
-    -L "${CMAKE_CURRENT_SOURCE_DIR}/src-cg"
     -T "${CMAKE_CURRENT_SOURCE_DIR}/src-cg/prizm.ld"
     -Wl,-print-memory-usage -Wl,-Map=${BUILD_NAME}-map -Wl,-gc-sections)
 
-  target_link_libraries(${BUILD_NAME} PRIVATE -lc -lgcc -lsyscall-${PLATFORM})
+  target_link_libraries(${BUILD_NAME} PRIVATE -lc -lgcc syscall-${PLATFORM})
 endfunction()
 
 build_platform(cgdoom cg)

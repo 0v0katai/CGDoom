@@ -1,0 +1,28 @@
+better_getkey: false
+
+enable_syscall:
+  - Bdisp_AllClr_VRAM
+  - Bdisp_FrameAndColor
+  - Bdisp_PutDisp_DD
+  - Bfile_CloseFile_OS
+  - Bfile_CreateEntry_OS
+  - Bfile_DeleteEntry
+  - Bfile_FindClose
+  - Bfile_FindFirst
+  - Bfile_FindNext
+  - Bfile_GetBlockAddress
+  - Bfile_GetFileSize_OS
+  - Bfile_NameToStr_ncpy
+  - Bfile_OpenFile_OS
+  - Bfile_ReadFile_OS
+  - Bfile_WriteFile_OS
+  - EnableColor
+  - EnableStatusArea
+  - GetSecondaryVRAMAddress
+  - GetVRAMAddress
+  - PRGM_GetKey_OS
+  - PrintMini
+  - RTC_GetTicks
+  - sys_free
+  - sys_GetKey
+  - sys_malloc
